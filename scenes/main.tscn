@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main0"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main0")
+
+[node name="SceneRoot" type="Node" parent="."]
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="FadeRect" type="ColorRect" parent="FadeLayer"]
+offset_right = 320.0
+offset_bottom = 200.0
+color = Color(0, 0, 0, 0)

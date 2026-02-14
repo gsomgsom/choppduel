@@ -1,0 +1,56 @@
+[gd_scene load_steps=8 format=3 uid="uid://bo7luq427fysm"]
+
+[ext_resource type="Script" uid="uid://dd4n1uldey0bu" path="res://scripts/game.gd" id="1_2ij0r"]
+[ext_resource type="Script" uid="uid://cbq8eoikksncb" path="res://scripts/helicopter.gd" id="2_f8f6g"]
+[ext_resource type="Script" uid="uid://bk7r7aghjfuqc" path="res://scripts/level_loader.gd" id="3_i0fdd"]
+[ext_resource type="Script" uid="uid://dyaea0raqsvtu" path="res://scripts/hud.gd" id="4_hud0x"]
+[ext_resource type="PackedScene" uid="uid://x5sjwrimtdmi" path="res://addons/modplayer/ModPlayer.tscn" id="5_szs3x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p2"]
+size = Vector2(14, 10)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_2ij0r")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(0, 8)
+
+[node name="P1" type="CharacterBody2D" parent="."]
+position = Vector2(40, 40)
+script = ExtResource("2_f8f6g")
+
+[node name="Rotor" type="AnimatedSprite2D" parent="P1"]
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="P1"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_p1")
+
+[node name="P2" type="CharacterBody2D" parent="."]
+position = Vector2(280, 40)
+script = ExtResource("2_f8f6g")
+player_prefix = "p2"
+
+[node name="Rotor" type="AnimatedSprite2D" parent="P2"]
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="P2"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_p2")
+
+[node name="LevelColliders" type="Node2D" parent="."]
+
+[node name="Bullets" type="Node2D" parent="."]
+
+[node name="LevelLoader" type="Node" parent="."]
+script = ExtResource("3_i0fdd")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud0x")
+
+[node name="ModPlayer" parent="." instance=ExtResource("5_szs3x")]
+file = "res://assets/music/ingame.mod"
+playing = true
